@@ -1,0 +1,430 @@
+{
+  "entities": {
+    "CampusEvent": {
+      "title": "CampusEvent",
+      "description": "A secondary school event or activity published on Jamboree.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier for the event."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100,
+          "description": "Display title of the high school event."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Sports", "Clubs", "Competitions", "Arts", "Academic"],
+          "description": "Primary activity category."
+        },
+        "dateISO": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Event date in YYYY-MM-DD format."
+        },
+        "timeLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 48,
+          "description": "Human-readable start and end time."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "High school room, auditorium, or athletic venue."
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 220,
+          "description": "Brief summary shown on the event card."
+        },
+        "fullDetails": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200,
+          "description": "Detailed schedule notes, eligibility, and highlights."
+        },
+        "organizer": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Sponsoring student club or academic department."
+        },
+        "gradeScope": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "description": "Eligible high school grade levels."
+        },
+        "imageKey": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier mapping to a bundled photo or editorial SVG artwork."
+        },
+        "capacity": {
+          "type": "integer",
+          "description": "Maximum student and guest capacity."
+        },
+        "rsvpCount": {
+          "type": "integer",
+          "description": "Current confirmed RSVP total."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "pending", "archived"],
+          "description": "Moderation lifecycle status."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user who created or proposed the event."
+        },
+        "createdByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the event creator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "dateISO",
+        "timeLabel",
+        "location",
+        "shortDescription",
+        "fullDetails",
+        "organizer",
+        "gradeScope",
+        "imageKey",
+        "capacity",
+        "rsvpCount",
+        "status",
+        "createdBy",
+        "createdByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EventRsvp": {
+      "title": "EventRsvp",
+      "description": "A student's saved event registration in their personal schedule.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Sports", "Clubs", "Competitions", "Arts", "Academic"]
+        },
+        "dateISO": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timeLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 48
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "registrantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "registrantEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "registrantGrade": {
+          "type": "string",
+          "enum": [
+            "7th Grade",
+            "8th Grade",
+            "9th Grade",
+            "10th Grade",
+            "11th Grade",
+            "12th Grade"
+          ]
+        },
+        "emailHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Lowercase SHA-256 hex digest of normalized registrant email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "userId",
+        "eventTitle",
+        "category",
+        "dateISO",
+        "timeLabel",
+        "location",
+        "registrantName",
+        "registrantEmail",
+        "registrantGrade",
+        "emailHash",
+        "createdAt"
+      ]
+    },
+    "EventEmailRegistration": {
+      "title": "EventEmailRegistration",
+      "description": "Hashed email uniqueness lock preventing duplicate email registration per event.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "emailHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["eventId", "emailHash", "userId", "createdAt"]
+    },
+    "EventAttendee": {
+      "title": "EventAttendee",
+      "description": "Admin-only attendee roster entry for a registered student on an event.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "registrantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "registrantEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "registrantGrade": {
+          "type": "string",
+          "enum": [
+            "7th Grade",
+            "8th Grade",
+            "9th Grade",
+            "10th Grade",
+            "11th Grade",
+            "12th Grade"
+          ]
+        },
+        "emailHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "userId",
+        "registrantName",
+        "registrantEmail",
+        "registrantGrade",
+        "emailHash",
+        "createdAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-sensitive student or staff profile fields.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "gradeLevel": {
+          "type": "string",
+          "enum": [
+            "7th Grade",
+            "8th Grade",
+            "9th Grade",
+            "10th Grade",
+            "11th Grade",
+            "12th Grade",
+            "Staff / Advisor"
+          ]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "photoURL", "gradeLevel", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Isolated PII record accessible only to the account owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Staff administrator role grant document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["staff_admin"]
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CampusEvent" },
+      "description": "High school events and student club proposals."
+    },
+    "/events/{eventId}/registrations/{emailHash}": {
+      "schema": { "$ref": "#/entities/EventEmailRegistration" },
+      "description": "Hashed email uniqueness lock per event."
+    },
+    "/events/{eventId}/attendees/{userId}": {
+      "schema": { "$ref": "#/entities/EventAttendee" },
+      "description": "Admin-only registered attendee roster entries per event."
+    },
+    "/users/{userId}/public/{docId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Publicly safe student/staff display profile (`profile`)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Owner-only PII record (`info`)."
+    },
+    "/users/{userId}/rsvps/{eventId}": {
+      "schema": { "$ref": "#/entities/EventRsvp" },
+      "description": "Owner-only personal RSVP schedule entries."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Verified staff administrator records."
+    }
+  }
+}

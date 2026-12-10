@@ -1,0 +1,6 @@
+{
+  "name": "Jamboree",
+  "description": "High school events and activities hub celebrating African American students across STEM, robotics, performing arts, sports, clubs, and academics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
